@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-4318}:4317"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY in .env}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:?Set the matching provider URL in .env}
+      STILL_MODEL: ${STILL_MODEL:-gpt-6-astra}
+      STILL_REASONING: ${STILL_REASONING:-high}
+      STILL_ACCESS_PASSWORD: ${STILL_ACCESS_PASSWORD:?Set a private access password in .env}
+      STILL_PUBLIC_ORIGIN: ${STILL_PUBLIC_ORIGIN:-}
+    volumes:
+      - records:/data
+volumes:
+  records:
