@@ -1,30 +1,30 @@
-# 🩺 Zhiban (知伴) — sJIA-MAS Early-Warning & Follow-Up Companion
+# 知伴 · Zhiban
 
-> **Turning messy, scattered longitudinal lab reports into traceable early-warning signals for sJIA-MAS (Macrophage Activation Syndrome).**
->
-> *把零散凌乱的历史化验单与日常症状记录，转化为可核查、可溯源的 sJIA-MAS 病情活动预警与复查参考。*
+A research prototype for reviewing lab trends in systemic juvenile idiopathic arthritis (sJIA) and exploring published macrophage activation syndrome (MAS) criteria. It connects observations, units and dates to the evidence used in a comparison.
 
-**Macrophage Activation Syndrome (MAS)** is a life-threatening complication of Systemic Juvenile Idiopathic Arthritis (sJIA) where biomarker trajectories matter far more than a single isolated lab printout. Families often accumulate hundreds of paper/photo lab reports without an easy way to chart ferritin, platelets, fibrinogen, liver enzymes, or triglycerides side by side.
+**Educational prototype.** The output has no clinical validation. Do not use it for diagnosis, treatment decisions or emergency triage. Use synthetic examples only.
 
-**Zhiban (知伴)** combines longitudinal biomarker extraction, published clinical guideline grounding, and a clean visual trend dashboard—shown here alongside its early Streamlit + SQLite bio-hackathon prototype.
+## Verify without patient data
 
----
+Use Node.js 24 with built-in SQLite support. The automated checks run on synthetic observations and temporary databases.
 
-### 🗂️ Repository Layout
+```sh
+cd standalone
+npm ci
+npm run check
+npm test
+npm run build
+```
 
-* [`standalone/`](./standalone) — Full-stack React + TypeScript + Node/Python clinical follow-up web app (`src/`, `server/`, `scripts/`, `tests/`, and public clinical guideline PDFs under `knowledge/`).
-* [`streamlit-prototype/`](./streamlit-prototype) — Early Bio-Hackathon MVP built with Streamlit, Plotly, rule engines (`rules/`), and SQLite schema (`db/database.py`).
+The [tests](standalone/tests/monitoring.test.mjs) cover boundary values, inconsistent dates, conflicting observations and unit handling.
 
----
+## Explore locally
 
-### 🔒 Sanitization & Privacy Notice
+在 `standalone/` 中将 [环境变量模板](standalone/.env.example) 复制到本地 `.env`，根据实际使用的功能配置服务，再运行 `npm run dev`。默认地址为 [127.0.0.1:4318](http://127.0.0.1:4318/)。文档读取工具还需要 [Python 依赖](standalone/requirements.txt)。外部模型可能接收提交的内容，请勿上传真实病历、检验单或身份信息。
 
-This public repository contains **source code and published clinical literature references only**:
-* All patient records, lab images, SQLite databases, `.env` secrets, and private deployment IP/credentials have been completely excluded.
-* Please configure your own `.env` from `.env.example` before running locally.
-
----
-
-### ⚠️ Medical Disclaimer
-
-**This software is a research and clinical-decision-support prototype built for educational and hackathon exploration. It is NOT a medical device and does NOT replace licensed physician diagnosis or emergency medical care.**
+| Path | Purpose |
+| --- | --- |
+| [standalone](standalone/) | React interface, local Node server and trend monitoring |
+| [Criteria](standalone/server/mas-criteria.mjs) | Comparison logic and exclusions |
+| [Knowledge manifest](standalone/knowledge/manifest.json) | Reference documents used by the prototype |
+| [Streamlit prototype](streamlit-prototype/) | Earlier Python exploration, separate from the main application |
